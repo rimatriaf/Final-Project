@@ -1,0 +1,49 @@
+train 113,754 | test 28,439 | RAW 22 kolom
+FS: 11 num + 2 cat = 13 fitur | cat_t1=['Location', 'WindGustDir', 'WindDir9am', 'RainToday']
+PCA 95% varians: k11=8 (dari 11) | k20=11 (dari 20)
+A_current_FS13           LogisticRegression   acc=0.7840 f1=0.6069 pr=0.6691 (19.5s)
+A_current_FS13           KNN                  acc=0.7653 f1=0.5863 pr=0.6081 (24.2s)
+A_current_FS13           DecisionTree         acc=0.7859 f1=0.5861 pr=0.6242 (18.8s)
+A_current_FS13           RandomForest         acc=0.8233 f1=0.6278 pr=0.6930 (29.2s)
+A_current_FS13           XGBoost              acc=0.8452 f1=0.6173 pr=0.7051 (20.7s)
+B_FS13_plus_PCA          LogisticRegression   acc=0.7628 f1=0.5874 pr=0.6376 (16.4s)
+B_FS13_plus_PCA          KNN                  acc=0.7584 f1=0.5804 pr=0.5858 (21.0s)
+B_FS13_plus_PCA          DecisionTree         acc=0.7678 f1=0.5780 pr=0.6240 (18.4s)
+B_FS13_plus_PCA          RandomForest         acc=0.8010 f1=0.6134 pr=0.6720 (33.2s)
+B_FS13_plus_PCA          XGBoost              acc=0.7916 f1=0.6128 pr=0.6875 (19.7s)
+C_PCA_replaces_numFS     LogisticRegression   acc=0.7763 f1=0.6006 pr=0.6625 (20.1s)
+C_PCA_replaces_numFS     KNN                  acc=0.7714 f1=0.5974 pr=0.6137 (27.8s)
+C_PCA_replaces_numFS     DecisionTree         acc=0.7494 f1=0.5674 pr=0.6197 (23.5s)
+C_PCA_replaces_numFS     RandomForest         acc=0.8165 f1=0.6331 pr=0.6926 (38.3s)
+C_PCA_replaces_numFS     XGBoost              acc=0.8102 f1=0.6346 pr=0.7137 (22.6s)
+
+=== RINGKASAN BENCHMARK (test @0.5) ===
+variant             A_current_FS13  B_FS13_plus_PCA  C_PCA_replaces_numFS
+model                                                                    
+DecisionTree                0.7859           0.7678                0.7494
+KNN                         0.7653           0.7584                0.7714
+LogisticRegression          0.7840           0.7628                0.7763
+RandomForest                0.8233           0.8010                0.8165
+XGBoost                     0.8452           0.7916                0.8102
+
+Tuning pemenang PCA: C_PCA_replaces_numFS / RandomForest
+best params: {'model__n_estimators': 300, 'model__min_samples_leaf': 2, 'model__max_features': 0.5, 'model__max_depth': None} | CV acc: 0.8182
+
+=== FINAL PCA VARIANT (tuned, test @0.5) ===
+{
+ "accuracy": 0.8238686311051725,
+ "precision": 0.5937806415464351,
+ "recall": 0.6677693761814745,
+ "f1": 0.6286053236449914,
+ "roc_auc": 0.8623913231735478,
+ "pr_auc": 0.6818271118379869
+}
+threshold F1-OOF (batas waspada) = 0.47
+pembanding pipeline A final sekarang: acc 0.8464, precision 0.7077, recall 0.5312, f1 0.6069, pr 0.7066
+
+Top loadings PC1-PC3 (varian C):
+PC1: {'Temp3pm': 0.39, 'MaxTemp': 0.39, 'Humidity3pm': 0.32, 'Temp9am': 0.31}
+PC2: {'TempDrop': 0.34, 'Pressure9am': 0.33, 'MinTemp': 0.32, 'HumidityDrop': 0.31}
+PC3: {'WindSpeed9am': 0.46, 'WindGustSpeed': 0.37, 'WindSpeed3pm': 0.34, 'Humidity9am': 0.27}
+
+TOTAL Waktu eksperimen: 13.1 menit

@@ -1,0 +1,2 @@
+variant,model,accuracy,precision,recall,f1,roc_auc,pr_auc,threshold_f1_oof
+C_PCA_replaces_numFS_tuned,RandomForest,0.8238686311051725,0.5937806415464351,0.6677693761814745,0.6286053236449914,0.8623913231735478,0.6818271118379869,0.47

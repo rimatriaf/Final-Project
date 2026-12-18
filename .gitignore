@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.venv/
+ppt_pages*/
+build_pca_deliverables.py
+fix_pca_deliverables.py
+update_s15_cell.py
+flowchart_revisi.png
+flowchart_revisi_landscape.png
+slide_pca_experiment.pdf
+PPT FINAL PROJECT_backup_15slides.pdf
